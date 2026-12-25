@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a1844">
-<title>เหมียวริมเจ้าพระยา • Bangkok Cats 3D</title>
-<meta name="description" content="เดินเล่นกับเจ้าเหมียวริมเจ้าพระยา เก็บดาว จุดพลุ และส่งคำอธิษฐานใต้แสงโคมในกรุงเทพฯ">
+<title>แมวเยาวราช • Bangkok Cats 3D</title>
+<meta name="description" content="เดินเล่นกับเจ้าแมวเยาวราช เก็บดาว จุดพลุ และส่งคำอธิษฐานใต้แสงโคมในกรุงเทพฯ">
 <link rel="icon" href="cat.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=yaowarat2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -21,22 +21,23 @@
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path d="M17 10L21 14M17 14L21 10"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11A9 9 0 1 1 6 19M3 5V11H9"/><path d="M12 8L15 15 12 14 9 15Z" fill="currentColor"/></symbol>
 </defs></svg>
-<canvas id="game" aria-label="ลานริมเจ้าพระยาสามมิติ แตะเพื่อเดิน ลากเพื่อหมุนกล้อง" tabindex="0"></canvas>
-<div id="loading"><img src="cat.svg" alt="">กำลังพาเหมียวไปท่าน้ำ…</div>
+<canvas id="game" aria-label="ตรอกเยาวราชสามมิติ แตะเพื่อเดิน ลากเพื่อหมุนกล้อง" tabindex="0"></canvas>
+<div id="loading"><span>เยาวราช</span><small>Y A O W A R A T 　/　 B A N G K O K</small><progress></progress></div>
 <header>
- <div id="name"><img src="cat.svg" alt=""><div><h1>เหมียวริมเจ้าพระยา</h1><span><svg viewBox="0 0 16 18"><path fill="currentColor" fill-rule="evenodd" d="M8 18C-12 -4 28 -4 8 18M5 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>BANGKOK</span></div></div>
+ <div id="name"><div><h1>แมวเยาวราช</h1><span><svg viewBox="0 0 16 18"><path fill="currentColor" fill-rule="evenodd" d="M8 18C-12 -4 28 -4 8 18M5 8a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>BANGKOK</span></div></div>
  <div id="tools">
  <button id="score" aria-label="ดาวที่เก็บได้และวิธีเล่น"><svg><use href="#i-star"/></svg><b id="points">0</b><span>/ 5</span></button>
  <button id="sound" class="round" aria-label="เปิดเสียง" title="เปิดเสียง"><svg><use href="#i-mute"/></svg></button>
  <button id="help" class="round" aria-label="วิธีเล่น" title="วิธีเล่น">?</button>
+ <button id="menu" class="round" title="เมนูเกม" aria-label="เมนูเกม" aria-expanded="false" aria-controls="activities"><svg viewBox="0 0 24 24"><path d="M3 6H21 M3 12H21 M3 18H21"/></svg></button>
  </div>
 </header>
 <button id="reset" class="round" title="คืนมุมกล้อง" aria-label="คืนมุมกล้อง" hidden><svg><use href="#i-reset"/></svg></button>
-<div id="hint">แตะพื้นเพื่อเดิน <i>✦</i> ลากเพื่อหมุนกล้อง</div>
+<div id="hint">แตะพื้นหรือใช้ WASD เพื่อเดิน <i>·</i> ลากเพื่อหมุนกล้อง</div>
 <div id="toast" role="status" hidden></div>
-<div id="arrow" hidden><svg><use href="#i-star"/></svg></div>
+<button id="arrow" aria-label="เดินไปหาดาว" hidden><svg><use href="#i-star"/></svg></button>
 <div id="stick" aria-label="ลากเพื่อเดิน"><div><svg><use href="#i-paw"/></svg></div></div>
-<nav aria-label="กิจกรรม">
+<nav id="activities" aria-label="กิจกรรม">
  <button id="wish"><svg><use href="#i-love"/></svg>คำอธิษฐาน</button>
  <button id="fire"><svg><use href="#i-fire"/></svg>จุดพลุ</button>
  <button id="style"><img src="cat.svg" alt="">แต่งแมว</button>
@@ -47,19 +48,19 @@
 <dialog id="panel">
  <form method="dialog"><button class="close" aria-label="ปิด">×</button></form>
  <section id="instructions">
- <h2>เก็บดาวริมเจ้าพระยา</h2>
- <p>พาเหมียวไปแตะดาวทั้ง 5 ดวงเพื่อชมพลุฉลอง มองหาลูกศรสีทองถ้ามีดาวอยู่ด้านหลัง</p>
+ <h2>เก็บดาวในเยาวราช</h2>
+ <p>พาแมวไปเก็บดาวทั้ง 5 ดวงเพื่อชมพลุฉลอง มองหาลูกศรสีทองถ้ามีดาวอยู่ด้านหลัง</p>
  <dl><dt>เดิน</dt><dd>แตะพื้น ลากปุ่มอุ้งเท้าซ้าย หรือใช้ WASD / ปุ่มลูกศร</dd><dt>มองรอบตัว</dt><dd>ลากฉาก บีบนิ้วหรือเลื่อนล้อเมาส์เพื่อซูม</dd><dt>กระโดด</dt><dd>กดอุ้งเท้าขวาหรือ Space</dd><dt>คืนมุมกล้อง</dt><dd>กดปุ่มลูกศรวนหรือ R</dd></dl>
  <button class="primary" data-close>ไปเก็บดาว</button>
  </section>
  <section id="dress" hidden>
- <h2>แต่งตัวให้เหมียว</h2>
+ <h2>แต่งตัวให้แมว</h2>
  <p>สีขน</p><div class="palette" id="coats"></div>
- <p>ผ้าพันคอ</p><div class="palette" id="scarves"></div>
+ <p>สายรัด</p><div class="palette" id="scarves"></div>
  <button class="primary" data-close>เรียบร้อย</button>
  </section>
  <section id="letters" hidden>
- <h2>คำอธิษฐานริมแม่น้ำ</h2>
+ <h2>คำอธิษฐานในเยาวราช</h2>
  <div id="received" hidden><small>ข้อความถึงคุณ</small><p></p></div>
  <textarea maxlength="120" rows="3" placeholder="คืนนี้อยากขออะไร…" aria-label="คำอธิษฐาน"></textarea>
  <small>เก็บไว้ในเครื่องนี้เท่านั้น หากแชร์ลิงก์ ทุกคนที่มีลิงก์จะอ่านข้อความนั้นได้</small>
@@ -70,7 +71,7 @@
  <section id="album" hidden><h2>รูปที่ระลึก</h2><img alt="ภาพถ่ายจากเกม" id="snapshot"><a class="primary" download="bangkok-cats.png" id="download">บันทึกรูป</a></section>
 </dialog>
 <script src="vendor/three.js"></script>
-<script src="game.js"></script>
-<script src="ui.js"></script>
+<script src="game.js?v=yaowarat2"></script>
+<script src="ui.js?v=yaowarat2"></script>
 </body>
 </html>

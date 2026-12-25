@@ -6,7 +6,19 @@ function notify(text,duration=2600){
 }
 function initUI(game){
  const panel=$('panel'),input=document.querySelector('textarea'),url=document.querySelector('input');
+ function menu(active){
+   document.body.classList.toggle('menuOpen',active);
+   $('menu').setAttribute('aria-expanded',active);
+ }
+ $('menu').onclick=()=>menu(!document.body.classList.contains('menuOpen'));
+ $('game').addEventListener('pointerdown',()=>menu(false));
+ window.addEventListener('keydown',e=>{
+   if(panel.open)return;
+   if(e.key==='Escape'||e.code==='KeyM')$('menu').click();
+ });
+ $('activities').addEventListener('click',()=>menu(false));
  const show=id=>{
+   menu(false);
    for(const s of panel.querySelectorAll('section'))s.hidden=s.id!==id;
    panel.showModal();
  };
@@ -87,9 +99,8 @@ function initUI(game){
  }
  window.addEventListener('hashchange',incoming);incoming();
 }
-try{
+document.fonts.load('500 18px Mitr').then(()=>{try{
  const game=createGame();initUI(game);
- requestAnimationFrame(()=>{$('loading').hidden=true});
 }catch(e){
  console.error(e);$('loading').textContent='เปิดฉาก 3D ไม่สำเร็จ ลองใช้เบราว์เซอร์ที่รองรับ WebGL และเปิดการเร่งผลด้วยฮาร์ดแวร์';
-}
+}});
